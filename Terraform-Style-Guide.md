@@ -1,6 +1,7 @@
 # Terraform Style Guide 
 
-## Project Structure - Documentation of our our opinionated approach on how to Terraform 
+
+## Project Structure - Documentation of our our opinionated approach on how to Terraform
 
 ### TLDR
 
@@ -49,4 +50,24 @@ Services, are created using atomic control repos, using the [FitnessKeeper/terra
 
 
 
+##### A word about the "Base env" Charity described the base env as 
+
+>“Base” has a few resources that don’t correspond to any environment — s3 buckets, certain IAM roles and policies, the root route53 zone
+
+In our enviroment we haven't yet found uses for the base env however, and by in large it exists for completeness. 
+
+### The magic of `"${var.env}"` and `"{$var.stack}"`
+
+Nearly all of our TF code relies heavily on both the `${var.env}` and `"${var.stack}"` variables.  We  use `stack` to differentiate different code bases separated by repos, for example, in FitnessKeeper/terraform-runkeeper we set the `stack` to `rk` and in the slack lunchbot Spine, we set the stack to `lunchbot`
+- `"${var.stack}"` is defined globally in variables.tf 
+- `${var.env}` is defined in the `env-<enviroment>/<enviroment>.tfvars` files 
+
+ 
+### Conventions for parameter names
+
+Here we describe the conventions for parameter names 
+
+### Conventions for Variable names
+
+Here we describe the conventions for variable names 
 
