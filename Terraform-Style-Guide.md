@@ -1,1 +1,52 @@
 # Terraform Style Guide 
+
+## Project Structure - Documentation of our our opinionated approach on how to Terraform 
+
+### TLDR
+
+- We used Charity Major model for a [control repo as our starting point](https://charity.wtf/2016/03/30/terraform-vpc-and-why-you-want-a-tfstate-file-per-env/)  
+- We are trying to adhere to the [12 factor app](https://12factor.net/) 
+- Environment specific .tf files and variables go in the `env-` directories 
+
+- We (as of yet) haven't used the "base" env
+
+- Spines and Spikes 
+Fundamental resources, for example Hosted Zones and VPC go into a "spine" repo, and applications deployments that use the resources in the spine are deployed in the "spike"
+
+
+And yes... "Spine" and "Spikes" were inspired by @tfhartmann watching far to much children's television recently 
+ ![Figure 1-1](http://vignette3.wikia.nocookie.net/peppapig/images/3/3f/Mr._Dinosaur_ID.png/revision/latest?cb=20160319185051 "Grrr Dino!")
+ 
+
+### Overview 
+
+We designed our Terraform design patterns based around the "control repo" pattern described by [Charity Majors](https://charity.wtf/2016/03/30/terraform-vpc-and-why-you-want-a-tfstate-file-per-env/) but have modified it slightly to enable collaborators to work on services and applications that may use the core infrastructure, but don't necessarily need to be coded along side it.   For example to deploy or manage a particular application you may need use a particular set of networks and resources within a given VPC, but don't necessarily need to *manage* the networks.  To address this, we came up with concept of a "spine" where resources such as VPC, DNS, Public Networks, Private Networks, and core services live, and "Spikes", complementary repos that use or reference the Spines infrastructure but can deploy and redeploy the application independently of the Spine.  This is accomplished through the use of Terraform data sources, and the magic of Terraform shared state. 
+
+
+We are following a pretty standard multi tier pattern where we have an infrastructure repo with 3 tiers - dev, stage, and production, i.e [FitnessKeeper/terraform-runkeeper](FitnessKeeper/terraform-runkeeper). We use that control repo to build VPC, ECS Clusters, DNS Zones, and other resources that can be presented as a platform for use by services.  
+
+Services, are created using atomic control repos, using the [FitnessKeeper/terraform-reference](FitnessKeeper/terraform-reference) repo as a skeleton, we have distinct state files for each of the tiers. In this way, we can make changes to the state of a service living atop our infrastructure, without having to push changes to the underlying resources.
+
+#### Basic usage of the terraform-reference repo.
+
+- Clone the repo `git clone https://github.com/FitnessKeeper/terraform-reference`
+- Edit .env in the root of the repo, in particular make sure you add a TF_PROJECT_NAME
+- Initialize variables.tf, this only needs to be done once, when the repo is created run `./init-variables.tf.sh`
+-  Remove the old origin `git remote rm origin`
+-  Add your new repo `git remote add origin https://github.com/FitnessKeeper/terraform-reference.git`
+- Commit your changes
+- `git push -u origin master`
+- Edit variables.tf to reflect your new service
+
+
+
+#### To use an environment in the control repo
+- `cd` into the base dir for the env you want to work on
+  - `cd terraform-<service>/env-development/`
+- `./init.sh` # to initialize your environment
+- `terraform get` # to load your modules
+- `terraform plan -var-file=development.tfvars` # manage all the things!
+
+
+
+
