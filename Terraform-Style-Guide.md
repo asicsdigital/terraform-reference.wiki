@@ -71,3 +71,45 @@ Here we describe the conventions for parameter names
 
 Here we describe the conventions for variable names 
 
+
+### Use of env
+
+### Use of modules
+
+We use, and publish modules heavily, where ever possible we should attempt to encapsulate and version code that is shared across multiple repos in modules. 
+
+### Remote State
+
+We use the Terraform S3 remote state backend for all of our repos, the terraform configuration for state is initialize via the repo init scripts. 
+
+### Naming of GitHub repos
+
+GitHub repos should be named `terraform-<${var.stack}>` For example
+
+- terraform-runkeeper
+- terraform-lunchbot
+- terraform-smartling
+- terraform-aciscs-services
+
+### handling of secrets - now and in future 
+#### Current State 
+#### Consul / Vault 
+### parameter defaults 
+### use of arrays and count as a pattern 
+### Data Source and Shared state 
+
+Wherever possible we attempt to use [Terraform data sources](https://www.terraform.io/docs/configuration/data-sources.html) for [AWS](https://www.terraform.io/docs/providers/aws/index.html) 
+
+Using data sources allows for a looser coupling of the code bases. Whereas reading the remote state of the Spine repo from a Spike adds additional consideration.  For example, if a Spine is deployed using Terraform version 0.9.0 and the Spine is deployed using 0.9.3, if the Spike uses only native TF datasources, the particular *version* of Terraform used by the Spine isn't a consideration, since the datasources query the particular AWS API's directly.  
+
+However, the datasources often do not expose as much information back to Terraform when compared to reading the remote state.  Both options are valid, but come with tradeoffs.  
+
+
+
+## HCL / Terraform Style 
+
+Some notes/thoughts on items to review and include in the doc:
+HCL Style Guide:
+https://github.com/hashicorp/hcl/blob/master/README.md#syntax
+Other reference style guide:
+https://github.com/bsnape/terraform-style-guide
