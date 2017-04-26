@@ -62,8 +62,27 @@ Nearly all of our TF code relies heavily on both the `${var.env}` and `"${var.st
 - `"${var.stack}"` is defined globally in variables.tf 
 - `${var.env}` is defined in the `env-<enviroment>/<enviroment>.tfvars` files 
 
+
+### Conventions for Terraform resources names
+
+Terraform resource names should use underscores when use underscores when declaring a new resource.  Please note, this is somewhat different then the *name* argument on specific resources, which need to be unique and human readable. in the below example, note that the resource name *consul_cluster* uses underscores, whereas the name *argument* uses a different convention. See below for the convention used on argument names.   
+
+```terraform
+resource "aws_alb" "consul_cluster" {
+  name            = "tf-consul-cluster-${var.env}"
+}
+```
  
-### Conventions for parameter names
+### Conventions for *argument* names
+
+For resources that have a name argument that can be passed. ([For example AWS ALB)](https://www.terraform.io/docs/providers/aws/r/alb.html#name) These values need to be unique, and human readable. Where possible, use use hyphens and camelCase combined with unique variables for argument like *name*. We do this because we may need to create multiple resources under a single AWS account.  The below example allows us to re-use the same block of code in dev, stage, and prod. 
+
+```terraform
+resource "aws_alb" "consul_cluster" {
+  name            = "tf-consul-cluster-${var.env}"
+}
+```
+
 
 Here we describe the conventions for parameter names 
 
@@ -113,3 +132,4 @@ HCL Style Guide:
 https://github.com/hashicorp/hcl/blob/master/README.md#syntax
 Other reference style guide:
 https://github.com/bsnape/terraform-style-guide
+
