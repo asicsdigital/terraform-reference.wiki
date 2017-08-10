@@ -3,6 +3,11 @@
 
 ## Project Structure - Documentation of our our opinionated approach on how to Terraform
 
+# Table of Contents
+1. [TLDR](###TLDR)
+2. [Overview](###Overview)
+3. [Basic usage](####Basic-usage-of-the-terraform-reference-repo.)
+
 ### TLDR
 
 - We used Charity Major model for a [control repo as our starting point](https://charity.wtf/2016/03/30/terraform-vpc-and-why-you-want-a-tfstate-file-per-env/)  
