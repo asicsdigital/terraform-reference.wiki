@@ -9,6 +9,7 @@
 3. [Basic Usage](#basic-usage-of-the-terraform-reference-repo)
 4. [Resource Names](#conventions-for-terraform-resources-names)
 5. [Argument Names](#conventions-for-argument-names)
+6. [Variable Names](#conventions-for-variable-names)
 
 ### TLDR
 
