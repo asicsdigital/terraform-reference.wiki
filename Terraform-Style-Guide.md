@@ -6,7 +6,7 @@
 # Table of Contents
 1. [TLDR](#tldr)
 2. [Overview](#overview)
-3. [Basic usage](#basic-usage-of-the-terraform-reference-repo.)
+3. [Basic Usage](#basic-usage-of-the-terraform-reference-repo)
 
 ### TLDR
 
