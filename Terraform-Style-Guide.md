@@ -3,10 +3,11 @@
 
 ## Project Structure - Documentation of our our opinionated approach on how to Terraform
 
-# Table of Contents
+### Table of Contents
 1. [TLDR](#tldr)
 2. [Overview](#overview)
 3. [Basic Usage](#basic-usage-of-the-terraform-reference-repo)
+4. [Resource Names](#conventions-for-terraform-resources-names)
 
 ### TLDR
 
