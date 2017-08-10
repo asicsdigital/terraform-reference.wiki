@@ -8,6 +8,7 @@
 2. [Overview](#overview)
 3. [Basic Usage](#basic-usage-of-the-terraform-reference-repo)
 4. [Resource Names](#conventions-for-terraform-resources-names)
+5. [Argument Names](#conventions-for-argument-names)
 
 ### TLDR
 
