@@ -10,6 +10,7 @@
 4. [Resource Names](#conventions-for-terraform-resources-names)
 5. [Argument Names](#conventions-for-argument-names)
 6. [Variable Names](#conventions-for-variable-names)
+7. [GitHub Pull Request and Deployment Steps](#merge-and-deployment-steps)
 
 ### TLDR
 
