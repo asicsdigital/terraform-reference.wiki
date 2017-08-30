@@ -144,19 +144,25 @@ https://github.com/bsnape/terraform-style-guide
 
 ## Merge and Deployment Steps
 
-Stay on master.  Click Pull request.  
-Compare master to branch.  Enter good comment.  
-Add reviewer for code review.  
-Approve pull request.  
-Merge Pull Request drop down - Pick Squash and Merge.  
-Confirm squash merge.  
-Delete branch.  
+We are endeavoring to use CircleCI to push infrastructure changes. We use the master branch as our acceptance branch for, and use the convention `*-release` as release branches for infrastructure. We have a two phased process to add changes to our spine and spikes.  First Changes are merged into master with a "Squash and Merge" - i.e. a rebase that squash commits. Secondly, we then open a PR and preform a **Merge Commit** into our release branches. **Whenever possible** work out of a feature branch. 
 
-New Pull Request.  
-Base production-release compare to master.  
-Merge Pull Request drop down - Create from merge.  
-Confirm merge.    
-Check CircleCI for results.  
+To Merge into master: 
+
+* [Create a Pull Request](https://help.github.com/articles/creating-a-pull-request/) e.g on master.  Click Pull request.  
+* Compare master to branch.  Enter good comment.  
+* Add reviewer(s) for code review.  
+* Approve pull request.  
+  * Merge Pull Request drop down - Pick *Squash and Merge*.  
+* Confirm squash merge.  
+* Delete branch.  
+
+Merging to a release branch: 
+
+* [Create a Pull Request](https://help.github.com/articles/creating-a-pull-request/)  
+* Base production-release compare to master.  
+* Merge Pull Request drop down - Create from merge.  
+* Confirm merge.    
+* Check CircleCI for results.  
   
 TODO:  
     Examine Github tags.  
