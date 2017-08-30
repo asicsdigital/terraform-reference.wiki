@@ -143,19 +143,19 @@ https://github.com/bsnape/terraform-style-guide
 
 ## Merge and Deployment Steps
 
-Stay on master.  Click Pull request.
-Compare master to branch.  Enter good comment.
-Add reviewer for code review.
-Approve pull request
-Merge Pull Request drop down - Pick Squash and Merge
-Confirm squash merge.
-Delete branch.
+Stay on master.  Click Pull request.  
+Compare master to branch.  Enter good comment.  
+Add reviewer for code review.  
+Approve pull request.  
+Merge Pull Request drop down - Pick Squash and Merge.  
+Confirm squash merge.  
+Delete branch.  
 
-New Pull Request
-Base production-release compare to master
-Merge Pull Request drop down - Create from merge
-Confirm merge.
-Check CircleCI for results.
-
-TODO:
-    Examine Github tags.
+New Pull Request.  
+Base production-release compare to master.  
+Merge Pull Request drop down - Create from merge.  
+Confirm merge.    
+Check CircleCI for results.  
+  
+TODO:  
+    Examine Github tags.  
