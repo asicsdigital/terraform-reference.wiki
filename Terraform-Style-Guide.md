@@ -7,10 +7,11 @@
 1. [TLDR](#tldr)
 2. [Overview](#overview)
 3. [Basic Usage](#basic-usage-of-the-terraform-reference-repo)
-4. [Resource Names](#conventions-for-terraform-resources-names)
-5. [Argument Names](#conventions-for-argument-names)
-6. [Variable Names](#conventions-for-variable-names)
-7. [GitHub Pull Request and Deployment Steps](#merge-and-deployment-steps)
+4. [Data Sources]()
+5. [Resource Names](#conventions-for-terraform-resources-names)
+6. [Argument Names](#conventions-for-argument-names)
+7. [Variable Names](#conventions-for-variable-names)
+8. [GitHub Pull Request and Deployment Steps](#merge-and-deployment-steps)
 
 ### TLDR
 
@@ -71,6 +72,9 @@ Nearly all of our TF code relies heavily on both the `${var.env}` and `"${var.st
 - `"${var.stack}"` is defined globally in variables.tf 
 - `${var.env}` is defined in the `env-<enviroment>/<enviroment>.tfvars` files 
 
+### Conventions for data source
+
+Place data sources where at all possible at the top of main.tf, or at the top of a resource specific tf file. For example, you might call a data source specific to consul in consul.tf, you should put that data source at the top of that file. If the data source gets used by multiple resources, place it in main.tf
 
 ### Conventions for Terraform resources names
 
