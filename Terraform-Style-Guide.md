@@ -110,6 +110,12 @@ Here we describe the conventions for variable names
 
 We use, and publish modules heavily, where ever possible we should attempt to encapsulate and version code that is shared across multiple repos in modules. 
 
+If creating a new module, see https://www.terraform.io/docs/registry/modules/publish.html regarding naming of the module:
+
+```
+Repository name. The repository name must be terraform-PROVIDER-NAME where PROVIDER is the primary provider to associate with the module and NAME is a unique name for the module. The name may contain hyphens. Example: terraform-aws-consul or terraform-google-vault.
+```
+
 ### Remote State
 
 We use the Terraform S3 remote state backend for all of our repos, the terraform configuration for state is initialize via the repo init scripts. 
