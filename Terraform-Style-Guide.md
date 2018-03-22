@@ -116,6 +116,30 @@ If creating a new module, see https://www.terraform.io/docs/registry/modules/pub
 Repository name. The repository name must be terraform-PROVIDER-NAME where PROVIDER is the primary provider to associate with the module and NAME is a unique name for the module. The name may contain hyphens. Example: terraform-aws-consul or terraform-google-vault.
 ```
 
+Module should be broken out into separate repositories, and version [semanticly](https://semver.org/) and the version declared explicily for reach environment. For example, a module declaration in `env-development/ecs.tf` might look like this:
+
+```terraform
+module "infra-svc-pub" {
+  source                      = "github.com/terraform-community-modules/tf_aws_ecs?ref=v5.1.0"
+  ami                         = "${var.infra_svc_pub_ami}"
+  name                        = "${var.stack}-${var.env}-infra-svc-pub"
+  servers                     = "${var.cluster_size_infra_svc_pub}"
+  instance_type               = "${var.instance_type_infra_svc_pub}"
+  docker_storage_size         = "${var.docker_storage_size_infra_svc}"
+  subnet_id                   = "${module.vpc.public_subnets}"
+  allowed_cidr_blocks         = "${concat("${var.public_cidrs}", "${var.private_cidrs}")}"
+  vpc_id                      = "${module.vpc.vpc_id}"
+  key_name                    = "${var.aws_key_name}"
+  dockerhub_token             = "${var.rk_devops_dockerhub_token}"
+  dockerhub_email             = "${var.rk_devops_dockerhub_email}"
+  additional_user_data_script = "${data.template_file.ecs_consul_agent_json.rendered}"
+  region                      = "${data.aws_region.current.name}"
+  iam_path                    = "/tf/${data.aws_region.current.name}/"
+}
+```
+
+In this way, different environments/tiers can make use of different versions of the same module without effecting each other, or other declarations of the same module within any given environment. 
+
 ### Remote State
 
 We use the Terraform S3 remote state backend for all of our repos, the terraform configuration for state is initialize via the repo init scripts. 
