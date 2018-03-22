@@ -116,7 +116,7 @@ If creating a new module, see https://www.terraform.io/docs/registry/modules/pub
 Repository name. The repository name must be terraform-PROVIDER-NAME where PROVIDER is the primary provider to associate with the module and NAME is a unique name for the module. The name may contain hyphens. Example: terraform-aws-consul or terraform-google-vault.
 ```
 
-Module should be broken out into separate repositories, and version [semanticly](https://semver.org/) and the version declared explicily for reach environment. For example, a module declaration in `env-development/ecs.tf` might look like this:
+Modules should be broken out into separate repositories, versioned [semantically](https://semver.org/), and the version declared explicitly for each environment. For example, a module declaration in `env-development/ecs.tf` might look like this:
 
 ```terraform
 module "infra-svc-pub" {
@@ -138,7 +138,9 @@ module "infra-svc-pub" {
 }
 ```
 
-In this way, different environments/tiers can make use of different versions of the same module without effecting each other, or other declarations of the same module within any given environment. 
+In this way, different environments/tiers can make use of different versions of the same module without affecting each other or other declarations of the same module within any given environment. 
+
+Note, when developing on the submodule, use a feature branch of the submodule and use the module source of `ref=<feature branch name>` in the dev environment for testing. This way the versioned release process of the submodule is not blocked by the ongoing development if another change needs to be pushed through the submodule. Because the `<feature branch name>` will be in the terraform module source url, make sure to use safe characters - ie, use `_` not `/` notation. When development is done, release a new semantic version of the submodule and use that new version number in dev again.
 
 ### Remote State
 
