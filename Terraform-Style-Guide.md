@@ -7,11 +7,12 @@
 1. [TLDR](#tldr)
 2. [Overview](#overview)
 3. [Basic Usage](#basic-usage-of-the-terraform-reference-repo)
-4. [Data Sources]()
-5. [Resource Names](#conventions-for-terraform-resources-names)
-6. [Argument Names](#conventions-for-argument-names)
-7. [Variable Names](#conventions-for-variable-names)
-8. [GitHub Pull Request and Deployment Steps](#merge-and-deployment-steps)
+4. [Conventions for Variable Names and the use of locals](#conventions-for-variable-names-and-the-use-of-locals)
+5. [Data Sources]()
+6. [Resource Names](#conventions-for-terraform-resources-names)
+7. [Argument Names](#conventions-for-argument-names)
+8. [Variable Names](#conventions-for-variable-names)
+9. [GitHub Pull Request and Deployment Steps](#merge-and-deployment-steps)
 
 ### TLDR
 
@@ -71,6 +72,17 @@ In our enviroment we haven't yet found uses for the base env however, and by in 
 Nearly all of our TF code relies heavily on both the `${var.env}` and `"${var.stack}"` variables.  We  use `stack` to differentiate different code bases separated by repos, for example, in FitnessKeeper/terraform-runkeeper we set the `stack` to `rk` and in the slack lunchbot Spine, we set the stack to `lunchbot`
 - `"${var.stack}"` is defined globally in variables.tf 
 - `${var.env}` is defined in the `env-<enviroment>/<enviroment>.tfvars` files 
+
+### Conventions for Variable Names and the use of locals
+
+Use a local when :
+
+In the "normal cases" as described in the docs https://www.terraform.io/docs/configuration/locals.html - calling a function and so on
+
+OR when referencing a datasource and the attribute requires some level of indexing into an array or hash, or some other operation that I can't think of.
+
+In addition as a best practice try to keep the names of variables and resources within about a 20 character limit.
+
 
 ### Conventions for data source
 
