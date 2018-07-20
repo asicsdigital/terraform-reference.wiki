@@ -1,26 +1,32 @@
 # Terraform Style Guide 
 
 
-## Project Structure - Documentation of our our opinionated approach on how to Terraform
+## Project Structure 
+Project Structure, Documentation and our our opinionated approach on how to Terraform
 
 ### Table of Contents
-1. [TLDR](#tldr)
-2. [Overview](#overview)
-3. [Basic Usage](#basic-usage-of-the-terraform-reference-repo)
-4. [Conventions for Variable Names and the use of locals](#conventions-for-variable-names-and-the-use-of-locals)
-5. [Data Sources]()
-6. [Resource Names](#conventions-for-terraform-resources-names)
-7. [Argument Names](#conventions-for-argument-names)
-8. [Variable Names](#conventions-for-variable-names)
-9. [GitHub Pull Request and Deployment Steps](#merge-and-deployment-steps)
+1. [Project Structure](#project=structure)
+  1. [TLDR](#tldr)
+  1. [Overview](#overview)
+  1. [Basic Usage](#basic-usage-of-the-terraform-reference-repo)
+  1. [Conventions for Variable Names and the use of locals](#conventions-for-variable-names-and-the-use-of-locals)
+  1. [Data Sources](#conventions-for-data-sources)
+  1. [Resource Names](#conventions-for-terraform-resources-names)
+  1. [Argument Names](#conventions-for-argument-names)
+  1. [Use of modules](#use-of-modules)
+  1. [Remote State](#remote-state)
+  1. [Naming of GitHub repos](#naming-of-github-repos)
+  1. [Handling Secrets](#handling-secrets)
+  1. [Direnv and dot env files](#direnv-and-dot-env-files)
+1. [HCL and Terraform Style Guides](#hcl-and-terraform-style-guides)
+1. [GitHub Pull Request and Deployment Steps](#merge-and-deployment-steps)
 
 ### TLDR
 
 - We used Charity Major model for a [control repo as our starting point](https://charity.wtf/2016/03/30/terraform-vpc-and-why-you-want-a-tfstate-file-per-env/)  
 - We are trying to adhere to the [12 factor app](https://12factor.net/) 
 - Environment specific .tf files and variables go in the `env-` directories 
-
-- We (as of yet) haven't used the "base" env
+- We "base" env fairly sparingly 
 
 - Spines and Spikes 
 Fundamental resources, for example Hosted Zones and VPC go into a "spine" repo, and applications deployments that use the resources in the spine are deployed in the "spike"
@@ -84,7 +90,7 @@ OR when referencing a datasource and the attribute requires some level of indexi
 In addition as a best practice try to keep the names of variables and resources within about a 20 character limit.
 
 
-### Conventions for data source
+### Conventions for data sources
 
 Place data sources where at all possible at the top of main.tf, or at the top of a resource specific tf file. For example, you might call a data source specific to consul in consul.tf, you should put that data source at the top of that file. If the data source gets used by multiple resources, place it in main.tf
 
@@ -107,14 +113,6 @@ resource "aws_alb" "consul_cluster" {
   name            = "tf-consul-cluster-${var.env}"
 }
 ```
-
-
-Here we describe the conventions for parameter names 
-
-### Conventions for Variable names
-
-Here we describe the conventions for variable names 
-
 
 ### Use of env
 
@@ -167,9 +165,36 @@ GitHub repos should be named `terraform-<${var.stack}>` For example
 - terraform-smartling
 - terraform-aciscs-services
 
-### handling of secrets - now and in future 
-#### Current State 
-#### Consul / Vault 
+Modules should be named following the Hashicorp guidelines of `terraform-<provider>-<topic>` For Example
+
+- terraform-aws-consul
+- terraform-aws-vault 
+
+### Handling Secrets 
+
+Secrets should never be checked the repositories.  If for some reason a secret is required in a Terraform Spine or Spike it should be protected by strong encryption, for example by using Amazon KMS and checking in the encrypted string to the repo, and utilizing the KVM Datasource to decrypt the value of the secret. 
+
+More typically secrets should be pulled from Vault, and either inject them into the environment, or create `_*.auto.tfvars` variables files that can be used during the terraform run.  We have [helper functions](https://github.com/asicsdigital/terraform-reference/blob/master/.envrc) in `direnv` (more info below) That are used to query vault and populate variable files. 
+
+For example, to query Vault to populate a basic auth password for use by consul. You would put this code into your `env-development/.envrc` file:
+
+```
+if get_vault_kv "secret/consul_htpasswd"; then
+  echo "consul_htpasswd = \"${VAULT_KV}\"" > _consul_htpasswd.auto.tfvars
+fi
+```
+
+Then each time you `cd` into the `env-development` directory the `_consul_htpasswd.auto.tfvars` is auto populated with the current password from vault. 
+
+### Direnv and dot env files
+
+When working locally we use [direnv](https://direnv.net/) to manage our local environment variables by sourcing in directory specific `.env` files. As well as variable files matching the `_*.auto.tfvars` pattern.  Direnv configuration files are hidden files named `.envrc` and *are* checked into the repository. As such they should never contain a any secrets.  Both `.env` files, and `_*.auto.tfvars` files *may* contain secrets, and as such should *not* be checked into the repository.
+
+
+- direnv can be installed with `brew install direnv`
+- vault  can be installed with `brew install vault`
+- consul can be installed with `brew install consul`
+
 ### parameter defaults 
 ### use of arrays and count as a pattern 
 ### Data Source and Shared state 
@@ -182,7 +207,7 @@ However, the datasources often do not expose as much information back to Terrafo
 
 
 
-## HCL / Terraform Style 
+## HCL and Terraform Style Guides
 
 Some notes/thoughts on items to review and include in the doc:
 HCL Style Guide:
@@ -214,3 +239,4 @@ Merging to a release branch:
   
 TODO:  
     Examine Github tags.  
+
