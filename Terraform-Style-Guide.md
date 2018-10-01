@@ -217,7 +217,7 @@ https://github.com/bsnape/terraform-style-guide
 
 ## Merge and Deployment Steps
 
-We are endeavoring to use CircleCI to push infrastructure changes. We use the master branch as our acceptance branch for, and use the convention `*-release` as release branches for infrastructure. We have a two phased process to add changes to our spine and spikes.  First Changes are merged into master with a "Squash and Merge" - i.e. a rebase that squash commits. Secondly, we then open a PR and preform a **Merge Commit** into our release branches. **Whenever possible** work out of a feature branch. 
+We are endeavoring to use CircleCI to push infrastructure changes. Changes can be tagged and deployed whenever a tag is pushed into the repo. We use semantic versioning to version and release the master branch of our repos, and use a number of tags to trigger terraform to apply changes.  **Whenever possible** work out of a feature branch. 
 
 To Merge into master: 
 
@@ -251,6 +251,8 @@ v0.0.2
 
 
 Merging to a release branch: 
+
+Our older pattern of deployment is being deprecated. We used the master branch as our acceptance branch for, and use the convention `*-release` as release branches for infrastructure. We have a two phased process to add changes to our spine and spikes.  First Changes are merged into master with a "Squash and Merge" - i.e. a rebase that squash commits. Secondly, we then open a PR and preform a **Merge Commit** into our release branches.
 
 * [Create a Pull Request](https://help.github.com/articles/creating-a-pull-request/)  
 * Base production-release compare to master.  
