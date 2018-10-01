@@ -229,6 +229,27 @@ To Merge into master:
 * Confirm squash merge.  
 * Delete branch.  
 
+Deploying Changes. 
+
+To deploy changes to development, staging, or production you can push a tag, or use the GitHub releases feature to deploy a release.  The following tag styles are supported: 
+
+* `^deploy-dev-.+`     - deploys changes from tag into development, typically done from a feature branch 
+* `^deploy-staging-.+` - deploys changes from tag into staging, typically done done from a feature branch
+* `^deploy-hotfix-.+`  - deploys changes from a feature branch into production - for use when changes need to be deployed but are not yet merged to master 
+* `v[0-9]+(\.[0-9]+)*` - deploys changes from tag into production, typically done done from master
+
+A few example tagged release are: 
+
+```
+deploy-dev-tfhartmann-1
+deploy-dev-tfhartmann-2
+deploy-staging-tfhartmann-1
+deploy-staging-tfhartmann-2
+v0.0.1
+v0.0.2
+```
+
+
 Merging to a release branch: 
 
 * [Create a Pull Request](https://help.github.com/articles/creating-a-pull-request/)  
