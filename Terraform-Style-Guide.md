@@ -96,7 +96,7 @@ Place data sources where at all possible at the top of main.tf, or at the top of
 
 ### Conventions for Terraform resources names
 
-Terraform resource names should use underscores when use underscores when declaring a new resource.  Please note, this is somewhat different then the *name* argument on specific resources, which need to be unique and human readable. in the below example, note that the resource name *consul_cluster* uses underscores, whereas the name *argument* uses a different convention. See below for the convention used on argument names.   
+Terraform resource names should use underscores when declaring a new resource.  Please note, this is somewhat different then the *name* argument on specific resources, which need to be unique and human readable. in the below example, note that the resource name *consul_cluster* uses underscores, whereas the name *argument* uses a different convention. See below for the convention used on argument names.   
 
 ```terraform
 resource "aws_alb" "consul_cluster" {
