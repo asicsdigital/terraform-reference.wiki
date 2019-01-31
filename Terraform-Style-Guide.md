@@ -47,7 +47,25 @@ Services, are created using atomic control repos, using the [FitnessKeeper/terra
 
 #### Basic usage of the terraform-reference repo.
 
-- Clone the repo `git clone https://github.com/FitnessKeeper/terraform-reference`
+- There are two ways of getting started with the reference repo 
+  - Clone the repo `git clone https://github.com/FitnessKeeper/terraform-reference`
+  - Clone or move the repo into an existing code repo under a `terraform/` directory in the root of the project. There are a couple of ways to do this.
+    - If starting a new project. 
+      - [ ] Download the `.zip` file from GitHub Into the root of your new project/git repo 
+      - [ ] unzip the file `unzip terraform-reference-master.zip`
+      - [ ] Rename the director `mv terraform-reference-master terraform`
+      - [ ] `git add terraform` to add to the repo, and follow the instructions below 
+    - If migrating a project from an older patter, for example of you have an `app` repo and a `terraform-app` repo where your terraform code lives
+      - [ ] `cd $HOME/terraform-project`
+      - [ ] `mkdir terraform`
+      - [ ] `mv !(terraform) terraform` (Make sure you've got all the hidden files too)
+      - [ ] `git commit -a -m "Preparing old project for move"``
+      - [ ] Move to your new project i.e. the repo you want to move the terraform code. (app repo)
+      - [ ] `cd $HOME/app-project`
+      - [ ] `git remote add temp $HOME/terraform-project`
+      - [ ] `git fetch temp`
+      - [ ] `git merge --allow-unrelated-histories temp/master`
+      - [ ] `git remote rm temp`
 - Edit .env in the root of the repo, in particular make sure you add a TF_PROJECT_NAME
 - Initialize variables.tf, this only needs to be done once, when the repo is created run `./init-variables.tf.sh`
 -  Remove the old origin `git remote rm origin`
