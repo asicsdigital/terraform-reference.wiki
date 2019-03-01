@@ -80,8 +80,8 @@ Services, are created using atomic control repos, using the [FitnessKeeper/terra
 - `cd` into the base dir for the env you want to work on
   - `cd terraform-<service>/env-development/`
 - `./init.sh` # to initialize your environment
-- `terraform get` # to load your modules
-- `terraform plan -var-file=development.tfvars` # manage all the things!
+- Once you have run the init.sh scripts make sure to *delete* the init.sh from your repo. This step only needs to be run once 
+- `terraform plan # manage all the things!
 
 
 
