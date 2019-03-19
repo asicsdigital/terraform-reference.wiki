@@ -396,4 +396,6 @@ We have a two phased process to add changes to our **Spine** and **Spikes**.  Fi
 * Check CircleCI for results.  
   
 
+Sample CircleCI configuration file [here](https://github.com/asicsdigital/payments/blob/kyle/.circleci/config.yml)
+
 ***
