@@ -51,9 +51,9 @@ We designed our Terraform design patterns based around the "control repo" patter
 For example, to deploy or manage a particular application you may need use a particular set of networks and resources within a given VPC, but don't necessarily need to *manage* the networks.  To address this, we came up with concept of **Spines** and **Spikes**.  A **Spine** is where resources such as VPC, DNS, Public Networks, Private Networks, and core services live. **Spikes* are complementary repos that use or reference the Spines infrastructure but can deploy and redeploy the application independently of the **Spine**.  This is accomplished through the use of Terraform data sources, and the magic of Terraform shared state. 
 
 
-We are following a pretty standard multi-tier pattern where we have an infrastructure repo with three tiers: dev, stage, and production, i.e [FitnessKeeper/terraform-runkeeper](FitnessKeeper/terraform-runkeeper). We use that control repo to build VPC, ECS Clusters, DNS Zones, and other resources that can be presented as a platform for use by services.  
+We are following a pretty standard multi-tier pattern where we have an infrastructure repo with three tiers: dev, stage, and production; i.e [FitnessKeeper/terraform-runkeeper](FitnessKeeper/terraform-runkeeper). We use that control repo to build VPC, ECS Clusters, DNS Zones, and other resources that can be presented as a platform for use by services.  
 
-Services are created using atomic control repos using the [FitnessKeeper/terraform-reference](FitnessKeeper/terraform-reference) repo as a skeleton.  We have distinct state files for each of the tiers. In this way, we can make changes to the state of a service living atop our infrastructure without having to push changes to the underlying resources.
+Services are created using atomic control repos using the [FitnessKeeper/terraform-reference](FitnessKeeper/terraform-reference) repo as a skeleton.  We have distinct state files for each of the tiers. This way, we can make changes to the state of a service living atop our infrastructure without having to push changes to the underlying resources.
 
 
 ***
@@ -61,20 +61,20 @@ Services are created using atomic control repos using the [FitnessKeeper/terrafo
 
 #### Basic usage of the terraform-reference repo.
 
-- There are two ways of getting started with the reference repo 
-  - Clone the repo `git clone https://github.com/FitnessKeeper/terraform-reference`
-  - Clone or move the repo into an existing code repo under a `terraform/` directory in the root of the project. There are a couple of ways to do this.
-    - If starting a new project. 
+- There are two ways of getting started with the reference repo: 
+  1. Clone the repo using: `git clone https://github.com/FitnessKeeper/terraform-reference`
+  1. Clone or move the repo into an existing code repo under a `terraform/` directory in the root of the project. There are a couple of ways to do this:
+    1. If starting a new project:
       - [ ] Download the `.zip` file from GitHub Into the root of your new project/git repo 
-      - [ ] unzip the file `unzip terraform-reference-master.zip`
-      - [ ] Rename the director `mv terraform-reference-master terraform`
+      - [ ] unzip the file: `unzip terraform-reference-master.zip`
+      - [ ] Rename the director: `mv terraform-reference-master terraform`
       - [ ] `git add terraform` to add to the repo, and follow the instructions below 
-    - If migrating a project from an older patter, for example of you have an `app` repo and a `terraform-app` repo where your terraform code lives
+    1. If migrating a project from an older pattern (for example, if you have an `app` repo and a `terraform-app` repo where your terraform code lives and you would like to consolidate them):
       - [ ] `cd $HOME/terraform-project`
       - [ ] `mkdir terraform`
-      - [ ] `mv !(terraform) terraform` (Make sure you've got all the hidden files too)
+      - [ ] `mv !(terraform) terraform` (Make sure you've moved all the hidden files too)
       - [ ] `git commit -a -m "Preparing old project for move"``
-      - [ ] Move to your new project i.e. the repo you want to move the terraform code. (app repo)
+      - [ ] Move to your new project, i.e. the repo you want to move the terraform code into. (app repo)
       - [ ] `cd $HOME/app-project`
       - [ ] `git remote add temp $HOME/terraform-project`
       - [ ] `git fetch temp`
