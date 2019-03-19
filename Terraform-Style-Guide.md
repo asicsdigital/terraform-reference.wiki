@@ -128,8 +128,10 @@ Nearly all of our TF code relies heavily on both the `${var.env}` and `"${var.st
 
 ***
 
+### Naming Conventions:
 
-#### Conventions for Variable names and the use of Locals
+
+#### Naming Variables and the use of Locals
 
 Use a local when:
 
@@ -143,13 +145,21 @@ As a best practice try to keep the names of variables and resources within about
 ***
 
 
-#### Conventions for data sources
+#### Naming Datasources
 
-Place data sources where at all possible at the top of main.tf, or at the top of a resource specific tf file. For example, you might call a data source specific to consul in consul.tf, you should put that data source at the top of that file. If the data source gets used by multiple resources, place it in main.tf
+Place datasources at the top of main.tf when possible, or at the top of a resource specific .tf file. 
 
-### Conventions for Terraform resources names
+For example, when calling a datasource specific to consul in consul.tf, you should put that data source at the top of that file. If the data source gets used by multiple resources, place it in main.tf.
 
-Terraform resource names should use underscores when declaring a new resource.  Please note, this is somewhat different then the *name* argument on specific resources, which need to be unique and human readable. in the below example, note that the resource name *consul_cluster* uses underscores, whereas the name *argument* uses a different convention. See below for the convention used on argument names.   
+
+***
+
+
+#### Naming Terraform Resources
+
+Terraform resource names should use underscores when declaring a new resource.  Please note, this is somewhat different from the *name* argument on specific resources, which need to be unique and human readable. 
+
+In the below example, note that the resource name *consul_cluster* uses underscores, whereas the name *argument* uses a different convention. See below for the convention used on argument names.   
 
 ```terraform
 resource "aws_alb" "consul_cluster" {
@@ -157,7 +167,11 @@ resource "aws_alb" "consul_cluster" {
 }
 ```
  
-### Conventions for *argument* names
+
+***
+
+
+#### Naming *argument*s
 
 For resources that have a name argument that can be passed. ([For example AWS ALB)](https://www.terraform.io/docs/providers/aws/r/alb.html#name) These values need to be unique, and human readable. Where possible, use use hyphens and camelCase combined with unique variables for argument like *name*. We do this because we may need to create multiple resources under a single AWS account.  The below example allows us to re-use the same block of code in dev, stage, and prod. 
 
