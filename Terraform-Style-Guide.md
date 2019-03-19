@@ -266,11 +266,11 @@ For example:
 
 ### Handling Secrets 
 
-Secrets should never be checked the repositories.  If for some reason a secret is required in a Terraform Spine or Spike it should be protected by strong encryption, for example by using Amazon KMS and checking in the encrypted string to the repo, and utilizing the KVM Datasource to decrypt the value of the secret. 
+Secrets should **never** be checked the repositories.  If for some reason a secret is required in a Terraform **Spine** or **Spike**, it should be protected by strong encryption. For example, by using Amazon KMS and checking in the encrypted string to the repo, then utilizing the KVM Datasource to decrypt the value of the secret. 
 
-More typically secrets should be pulled from Vault, and either inject them into the environment, or create `_*.auto.tfvars` variables files that can be used during the terraform run.  We have [helper functions](https://github.com/asicsdigital/terraform-reference/blob/master/.envrc) in `direnv` (more info below) That are used to query vault and populate variable files. 
+Ideally, secrets should be pulled from Vault and either injected into the environment, or a `_*.auto.tfvars` variables file should be created that can be used during the terraform run.  We have [helper functions](https://github.com/asicsdigital/terraform-reference/blob/master/.envrc) in `direnv` (more info below) that are used to query vault and populate variable files. 
 
-For example, to query Vault to populate a basic auth password for use by consul. You would put this code into your `env-development/.envrc` file:
+For example, to query Vault in order to populate a basic auth password for use by Consul, you would put this code into your `env-development/.envrc` file:
 
 ```
 if get_vault_kv "secret/consul_htpasswd"; then
@@ -278,54 +278,83 @@ if get_vault_kv "secret/consul_htpasswd"; then
 fi
 ```
 
-Then each time you `cd` into the `env-development` directory the `_consul_htpasswd.auto.tfvars` is auto populated with the current password from vault. 
-
-### Direnv and dot env files
-
-When working locally we use [direnv](https://direnv.net/) to manage our local environment variables by sourcing in directory specific `.env` files. As well as variable files matching the `_*.auto.tfvars` pattern.  Direnv configuration files are hidden files named `.envrc` and *are* checked into the repository. As such they should never contain a any secrets.  Both `.env` files, and `_*.auto.tfvars` files *may* contain secrets, and as such should *not* be checked into the repository.
+Then each time you `cd` into the `env-development` directory, the `_consul_htpasswd.auto.tfvars` is auto populated with the current password from vault. 
 
 
-- direnv can be installed with `brew install direnv`
-- vault  can be installed with `brew install vault`
-- consul can be installed with `brew install consul`
+***
 
-### parameter defaults 
-### use of arrays and count as a pattern 
-### Data Source and Shared state 
 
-Wherever possible we attempt to use [Terraform data sources](https://www.terraform.io/docs/configuration/data-sources.html) for [AWS](https://www.terraform.io/docs/providers/aws/index.html) 
+### Direnv and Dot Env Files
 
-Using data sources allows for a looser coupling of the code bases. Whereas reading the remote state of the Spine repo from a Spike adds additional consideration.  For example, if a Spine is deployed using Terraform version 0.9.0 and the Spine is deployed using 0.9.3, if the Spike uses only native TF datasources, the particular *version* of Terraform used by the Spine isn't a consideration, since the datasources query the particular AWS API's directly.  
+When working locally, we use [direnv](https://direnv.net/) to manage our local environment variables by sourcing in directory specific `.env` files. Things to note:
+- Variable files must match the `_*.auto.tfvars` pattern
+- Direnv configuration files are hidden files named `.envrc` and *are* checked into the repository. As such they should **never contain any secrets**.  
+- Both `.env` files and `_*.auto.tfvars` files *may* contain secrets, and as such should **not** be checked into the repository.
+
+Install the following via Homebrew:
+- Direnv: `brew install direnv`
+- Vault: `brew install vault`
+- Consul: `brew install consul`
+
+
+***
+
+
+### Data Source and Shared State 
+
+Wherever possible we attempt to use [Terraform data sources](https://www.terraform.io/docs/configuration/data-sources.html) for [AWS](https://www.terraform.io/docs/providers/aws/index.html).  Using data sources allows for a looser coupling of the code bases, whereas reading the remote state of the Spine repo from a Spike adds additional consideration.  
+
+For example, if a **Spike** is deployed using Terraform version 0.9.0 and the **Spine** is deployed using 0.9.3, as long as the Spike uses only native TF datasources the particular *version* of Terraform used by the **Spine** isn't a consideration since the datasources query the particular AWS APIs directly.  
 
 However, the datasources often do not expose as much information back to Terraform when compared to reading the remote state.  Both options are valid, but come with tradeoffs.  
 
 
+***
+
 
 ## HCL and Terraform Style Guides
 
+***
+
+
 Some notes/thoughts on items to review and include in the doc:
-HCL Style Guide:
+- HCL Style Guide:
 https://github.com/hashicorp/hcl/blob/master/README.md#syntax
-Other reference style guide:
+- Other reference style guide:
 https://github.com/bsnape/terraform-style-guide
+
+
+***
+
 
 ## Merge and Deployment Steps
 
-We are endeavoring to use CircleCI to push infrastructure changes. Changes can be tagged and deployed whenever a tag is pushed into the repo. We use semantic versioning to version and release the master branch of our repos, and use a number of tags to trigger terraform to apply changes.  **Whenever possible** work out of a feature branch. 
+***
 
-To Merge into master: 
+
+We use CircleCI to push infrastructure changes. Changes can be tagged and deployed whenever a tag is pushed into the repo. We use semantic versioning to version and release the master branch of our repos, and use a number of tags to trigger terraform to apply changes.  **Whenever possible** work out of a feature branch. 
+
+
+***
+
+
+#### To Merge into master
 
 * [Create a Pull Request](https://help.github.com/articles/creating-a-pull-request/) e.g on master.  Click Pull request.  
-* Compare master to branch.  Enter good comment.  
+* Compare master to branch.  Enter a good comment.  
 * Add reviewer(s) for code review.  
 * Approve pull request.  
   * Merge Pull Request drop down - Pick *Squash and Merge*.  
 * Confirm squash merge.  
 * Delete branch.  
 
-Deploying Changes. 
 
-To deploy changes to development, staging, or production you can push a tag, or use the GitHub releases feature to deploy a release.  The following tag styles are supported: 
+***
+
+
+#### Deploying Changes
+
+To deploy changes to development, staging, or production you can push a tag or use the GitHub releases feature to deploy a release.  The following tag styles are supported: 
 
 * `^deploy-dev-.+`     - deploys changes from tag into development, typically done from a feature branch 
 * `^deploy-staging-.+` - deploys changes from tag into staging, typically done done from a feature branch
@@ -343,10 +372,14 @@ v0.0.1
 v0.0.2
 ```
 
+***
 
-Merging to a release branch: 
 
-Our older pattern of deployment is being deprecated. We used the master branch as our acceptance branch for, and use the convention `*-release` as release branches for infrastructure. We have a two phased process to add changes to our spine and spikes.  First Changes are merged into master with a "Squash and Merge" - i.e. a rebase that squash commits. Secondly, we then open a PR and preform a **Merge Commit** into our release branches.
+#### Merging to a release branch: 
+
+Our older pattern of deployment is being deprecated. We now use the master branch as our acceptance branch and use the convention `*-release` as release branches for infrastructure.  
+
+We have a two phased process to add changes to our **Spine** and **Spikes**.  First, changes are merged into master with a "Squash and Merge" - i.e. a rebase that squash commits. Secondly, we then open a PR and preform a **Merge Commit** into our release branches.
 
 * [Create a Pull Request](https://help.github.com/articles/creating-a-pull-request/)  
 * Base production-release compare to master.  
@@ -354,6 +387,5 @@ Our older pattern of deployment is being deprecated. We used the master branch a
 * Confirm merge.    
 * Check CircleCI for results.  
   
-TODO:  
-    Examine Github tags.  
 
+***
