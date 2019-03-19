@@ -21,18 +21,21 @@ Project Structure, Documentation and our our opinionated approach on how to Terr
 1. [HCL and Terraform Style Guides](#hcl-and-terraform-style-guides)
 1. [GitHub Pull Request and Deployment Steps](#merge-and-deployment-steps)
 
+
 ### TLDR
 
 - We used Charity Major model for a [control repo as our starting point](https://charity.wtf/2016/03/30/terraform-vpc-and-why-you-want-a-tfstate-file-per-env/)  
 - We are trying to adhere to the [12 factor app](https://12factor.net/) 
-- Environment specific .tf files and variables go in the `env-` directories 
+- All environment specific .tf files and variables go in the `env-` directories 
 - We "base" env fairly sparingly 
 
-- Spines and Spikes 
-Fundamental resources, for example Hosted Zones and VPC go into a "spine" repo, and applications deployments that use the resources in the spine are deployed in the "spike"
+- Spines and Spikes:
+*  A Spine is a "parent" repo that contains the foundation for application configuration, including Hosted Zones and VPC
+*  A Spike is the configuration for an application deployment that uses the resources provided in the Spine
 
 
-And yes... "Spine" and "Spikes" were inspired by @tfhartmann watching far to much children's television recently 
+And yes... "Spine" and "Spikes" were inspired by @tfhartmann watching far to much children's television recently:
+ 
  ![Figure 1-1](http://vignette3.wikia.nocookie.net/peppapig/images/3/3f/Mr._Dinosaur_ID.png/revision/latest?cb=20160319185051 "Grrr Dino!")
  
 
