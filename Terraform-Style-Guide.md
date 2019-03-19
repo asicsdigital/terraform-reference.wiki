@@ -31,6 +31,7 @@ Project Structure, Documentation and our our opinionated approach on how to Terr
 - We are trying to adhere to the [12 factor app](https://12factor.net/) 
 - All environment specific .tf files and variables go in the `env-` directories 
 - We "base" env fairly sparingly 
+- **Spines** and **Spikes**
   - A **Spine** is a "parent" repo that contains the foundation for application configuration, including Hosted Zones and VPC
   - A **Spike** is the configuration for an application deployment that uses the resources provided in the Spine
 
