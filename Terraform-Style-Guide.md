@@ -173,7 +173,7 @@ resource "aws_alb" "consul_cluster" {
 
 #### Naming *argument*s
 
-For resources that have a name argument that can be passed. ([For example AWS ALB)](https://www.terraform.io/docs/providers/aws/r/alb.html#name) These values need to be unique, and human readable. Where possible, use use hyphens and camelCase combined with unique variables for argument like *name*. We do this because we may need to create multiple resources under a single AWS account.  The below example allows us to re-use the same block of code in dev, stage, and prod. 
+This is for resources that have a name argument that can be passed. (For example, [AWS ALB](https://www.terraform.io/docs/providers/aws/r/alb.html#name)) These values need to be unique, and human readable. Where possible, use use hyphens and camelCase combined with unique variables for argument like *name*. We do this because we may need to create multiple resources under a single AWS account.  The below example allows us to re-use the same block of code in dev, stage, and prod. 
 
 ```terraform
 resource "aws_alb" "consul_cluster" {
