@@ -31,10 +31,8 @@ Project Structure, Documentation and our our opinionated approach on how to Terr
 - We are trying to adhere to the [12 factor app](https://12factor.net/) 
 - All environment specific .tf files and variables go in the `env-` directories 
 - We "base" env fairly sparingly 
-
-- Spines and Spikes:
-* A Spine is a "parent" repo that contains the foundation for application configuration, including Hosted Zones and VPC
-* A Spike is the configuration for an application deployment that uses the resources provided in the Spine
+* A **Spine** is a "parent" repo that contains the foundation for application configuration, including Hosted Zones and VPC
+* A **Spike** is the configuration for an application deployment that uses the resources provided in the Spine
 
 
 And yes... "Spine" and "Spikes" were inspired by @tfhartmann watching far to much children's television recently:
@@ -42,14 +40,23 @@ And yes... "Spine" and "Spikes" were inspired by @tfhartmann watching far to muc
  ![Figure 1-1](http://vignette3.wikia.nocookie.net/peppapig/images/3/3f/Mr._Dinosaur_ID.png/revision/latest?cb=20160319185051 "Grrr Dino!")
  
 
+***
+
+
 ### Overview 
 
-We designed our Terraform design patterns based around the "control repo" pattern described by [Charity Majors](https://charity.wtf/2016/03/30/terraform-vpc-and-why-you-want-a-tfstate-file-per-env/) but have modified it slightly to enable collaborators to work on services and applications that may use the core infrastructure, but don't necessarily need to be coded along side it.   For example to deploy or manage a particular application you may need use a particular set of networks and resources within a given VPC, but don't necessarily need to *manage* the networks.  To address this, we came up with concept of a "spine" where resources such as VPC, DNS, Public Networks, Private Networks, and core services live, and "Spikes", complementary repos that use or reference the Spines infrastructure but can deploy and redeploy the application independently of the Spine.  This is accomplished through the use of Terraform data sources, and the magic of Terraform shared state. 
+We designed our Terraform design patterns based around the "control repo" pattern described by [Charity Majors](https://charity.wtf/2016/03/30/terraform-vpc-and-why-you-want-a-tfstate-file-per-env/) but have modified it slightly to enable collaborators to work on services and applications that may use the core infrastructure, but don't necessarily need to be coded along side it.   
+
+For example, to deploy or manage a particular application you may need use a particular set of networks and resources within a given VPC, but don't necessarily need to *manage* the networks.  To address this, we came up with concept of **Spines** and **Spikes**.  A **Spine** is where resources such as VPC, DNS, Public Networks, Private Networks, and core services live. **Spikes* are complementary repos that use or reference the Spines infrastructure but can deploy and redeploy the application independently of the **Spine**.  This is accomplished through the use of Terraform data sources, and the magic of Terraform shared state. 
 
 
-We are following a pretty standard multi tier pattern where we have an infrastructure repo with 3 tiers - dev, stage, and production, i.e [FitnessKeeper/terraform-runkeeper](FitnessKeeper/terraform-runkeeper). We use that control repo to build VPC, ECS Clusters, DNS Zones, and other resources that can be presented as a platform for use by services.  
+We are following a pretty standard multi-tier pattern where we have an infrastructure repo with three tiers: dev, stage, and production, i.e [FitnessKeeper/terraform-runkeeper](FitnessKeeper/terraform-runkeeper). We use that control repo to build VPC, ECS Clusters, DNS Zones, and other resources that can be presented as a platform for use by services.  
 
-Services, are created using atomic control repos, using the [FitnessKeeper/terraform-reference](FitnessKeeper/terraform-reference) repo as a skeleton, we have distinct state files for each of the tiers. In this way, we can make changes to the state of a service living atop our infrastructure, without having to push changes to the underlying resources.
+Services are created using atomic control repos using the [FitnessKeeper/terraform-reference](FitnessKeeper/terraform-reference) repo as a skeleton.  We have distinct state files for each of the tiers. In this way, we can make changes to the state of a service living atop our infrastructure without having to push changes to the underlying resources.
+
+
+***
+
 
 #### Basic usage of the terraform-reference repo.
 
