@@ -91,15 +91,20 @@ Services are created using atomic control repos using the [FitnessKeeper/terrafo
 - Edit variables.tf to reflect your new service
 
 
+***
 
 
-#### To use an environment in the control repo
+#### To use an environment in the control repo.
+
 - `cd` into the base dir for the env you want to work on
   - `cd terraform-<service>/env-development/`
-- `./init.sh` # to initialize your environment
-- Once you have run the init.sh scripts make sure to *delete* the init.sh from your repo. This step only needs to be run once 
-- `terraform plan # manage all the things!
+- `./init.sh` to initialize your environment
+- Once you have run the init.sh scripts make sure to **delete** the init.sh from your repo. 
+  - This step only needs to be run once.
+- `terraform plan` to manage all the things!
 
+
+***
 
 
 ##### A word about the "Base env" Charity described the base env as 
