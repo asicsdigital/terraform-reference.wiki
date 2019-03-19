@@ -173,7 +173,9 @@ resource "aws_alb" "consul_cluster" {
 
 #### Naming *argument*s
 
-This is for resources that have a name argument that can be passed. (For example, [AWS ALB](https://www.terraform.io/docs/providers/aws/r/alb.html#name)) These values need to be unique, and human readable. Where possible, use use hyphens and camelCase combined with unique variables for argument like *name*. We do this because we may need to create multiple resources under a single AWS account.  The below example allows us to re-use the same block of code in dev, stage, and prod. 
+This is for resources that have a name argument that can be passed. (For example, [AWS ALB](https://www.terraform.io/docs/providers/aws/r/alb.html#name)). These values need to be unique and human readable. 
+
+Where possible, use use hyphens and camelCase combined with unique variables for an argument like *name*. We do this because we may need to create multiple resources under a single AWS account.  The below example allows us to re-use the same block of code in dev, stage, and prod:
 
 ```terraform
 resource "aws_alb" "consul_cluster" {
@@ -181,19 +183,25 @@ resource "aws_alb" "consul_cluster" {
 }
 ```
 
-### Use of env
 
-### Use of modules
+***
 
-We use, and publish modules heavily, where ever possible we should attempt to encapsulate and version code that is shared across multiple repos in modules. 
+
+### Using Modules
+
+We use, and publish, modules heavily.  Where ever possible we should attempt to encapsulate and version code that is shared across multiple repos in modules. 
 
 If creating a new module, see https://www.terraform.io/docs/registry/modules/publish.html regarding naming of the module:
 
-```
-Repository name. The repository name must be terraform-PROVIDER-NAME where PROVIDER is the primary provider to associate with the module and NAME is a unique name for the module. The name may contain hyphens. Example: terraform-aws-consul or terraform-google-vault.
-```
+- The repository name must be terraform-PROVIDER-NAME where:
+  - PROVIDER is the primary provider to associate with the module
+  - NAME is a unique name for the module
+- The name may contain hyphens. 
+- Example: terraform-aws-consul or terraform-google-vault
 
-Modules should be broken out into separate repositories, versioned [semantically](https://semver.org/), and the version declared explicitly for each environment. For example, a module declaration in `env-development/ecs.tf` might look like this:
+Modules should be broken out into separate repositories, versioned [semantically](https://semver.org/), and the version declared explicitly for each environment. 
+
+For example, a module declaration in `env-development/ecs.tf` might look like this:
 
 ```terraform
 module "infra-svc-pub" {
@@ -215,27 +223,46 @@ module "infra-svc-pub" {
 }
 ```
 
-In this way, different environments/tiers can make use of different versions of the same module without affecting each other or other declarations of the same module within any given environment. 
+This way, different environments/tiers can make use of different versions of the same module without affecting each other or other declarations of the same module within any given environment. 
 
-Note, when developing on the submodule, use a feature branch of the submodule and use the module source of `ref=<feature branch name>` in the dev environment for testing. This way the versioned release process of the submodule is not blocked by the ongoing development if another change needs to be pushed through the submodule. Because the `<feature branch name>` will be in the terraform module source url, make sure to use safe characters - ie, use `_` not `/` notation. When development is done, release a new semantic version of the submodule and use that new version number in dev again.
+Note, when developing on a submodule:
+- Use a feature branch of the submodule
+- Use the module source of `ref=<feature branch name>` in the dev environment for testing
+- Make sure to use safe characters - ie, use `_` not `/` notation - because the `<feature branch name>` will be in the terraform module source url
+
+This way the versioned release process of the submodule is not blocked by the ongoing development if another change needs to be pushed through the submodule.  When development is done, release a new semantic version of the submodule and use that new version number in dev again.
+
+
+***
+
 
 ### Remote State
 
-We use the Terraform S3 remote state backend for all of our repos, the terraform configuration for state is initialize via the repo init scripts. 
+We use the Terraform S3 remote state backend for all of our repos. The terraform configuration for state is initialize via the repo init scripts. 
 
-### Naming of GitHub repos
 
-GitHub repos should be named `terraform-<${var.stack}>` For example
+***
 
+
+### Naming of GitHub Repos
+
+GitHub repos should be named `terraform-<${var.stack}>`.
+
+For example:
 - terraform-runkeeper
 - terraform-lunchbot
 - terraform-smartling
 - terraform-aciscs-services
 
-Modules should be named following the Hashicorp guidelines of `terraform-<provider>-<topic>` For Example
+Modules should be named following the Hashicorp guidelines of `terraform-<provider>-<topic>`.
 
+For example:
 - terraform-aws-consul
 - terraform-aws-vault 
+
+
+***
+
 
 ### Handling Secrets 
 
