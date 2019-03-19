@@ -1,8 +1,13 @@
 # Terraform Style Guide 
 
+***
 
 ## Project Structure 
 Project Structure, Documentation and our our opinionated approach on how to Terraform
+
+
+***
+
 
 ### Table of Contents
 1. [Project Structure](#project=structure)
@@ -129,6 +134,9 @@ Nearly all of our TF code relies heavily on both the `${var.env}` and `"${var.st
 ***
 
 ### Naming Conventions:
+
+
+***
 
 
 #### Naming Variables and the use of Locals
