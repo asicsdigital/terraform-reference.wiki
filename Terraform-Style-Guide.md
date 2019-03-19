@@ -62,14 +62,14 @@ Services are created using atomic control repos using the [FitnessKeeper/terrafo
 #### Basic usage of the terraform-reference repo.
 
 - There are two ways of getting started with the reference repo: 
-  1. Clone the repo using: `git clone https://github.com/FitnessKeeper/terraform-reference`
-  1. Clone or move the repo into an existing code repo under a `terraform/` directory in the root of the project. There are a couple of ways to do this:
-    1. If starting a new project:
+  - Clone the repo using: `git clone https://github.com/FitnessKeeper/terraform-reference`
+  - Clone or move the repo into an existing code repo under a `terraform/` directory in the root of the project. There are a couple of ways to do this:
+    - If starting a new project:
       - [ ] Download the `.zip` file from GitHub Into the root of your new project/git repo 
       - [ ] unzip the file: `unzip terraform-reference-master.zip`
       - [ ] Rename the director: `mv terraform-reference-master terraform`
       - [ ] `git add terraform` to add to the repo, and follow the instructions below 
-    1. If migrating a project from an older pattern (for example, if you have an `app` repo and a `terraform-app` repo where your terraform code lives and you would like to consolidate them):
+    - If migrating a project from an older pattern (for example, if you have an `app` repo and a `terraform-app` repo where your terraform code lives and you would like to consolidate them):
       - [ ] `cd $HOME/terraform-project`
       - [ ] `mkdir terraform`
       - [ ] `mv !(terraform) terraform` (Make sure you've moved all the hidden files too)
@@ -80,13 +80,16 @@ Services are created using atomic control repos using the [FitnessKeeper/terrafo
       - [ ] `git fetch temp`
       - [ ] `git merge --allow-unrelated-histories temp/master`
       - [ ] `git remote rm temp`
-- Edit .env in the root of the repo, in particular make sure you add a TF_PROJECT_NAME
-- Initialize variables.tf, this only needs to be done once, when the repo is created run `./init-variables.tf.sh`
--  Remove the old origin `git remote rm origin`
--  Add your new repo `git remote add origin https://github.com/FitnessKeeper/terraform-reference.git`
+- Edit .env in the root of the repo, in particular make sure you add a TF_PROJECT_NAME env variable
+- Initialize variables.tf:
+  - This only needs to be done once.  
+  - When the repo is created, run `./init-variables.tf.sh`
+- Remove the old origin: `git remote rm origin`
+- Add your new repo: `git remote add origin https://github.com/FitnessKeeper/terraform-reference.git`
 - Commit your changes
 - `git push -u origin master`
 - Edit variables.tf to reflect your new service
+
 
 
 
