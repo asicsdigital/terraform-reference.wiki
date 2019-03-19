@@ -107,30 +107,43 @@ Services are created using atomic control repos using the [FitnessKeeper/terrafo
 ***
 
 
-##### A word about the "Base env" Charity described the base env as 
+#### A word about the "Base env" 
+
+Charity described the base env as:
 
 >“Base” has a few resources that don’t correspond to any environment — s3 buckets, certain IAM roles and policies, the root route53 zone
 
-In our enviroment we haven't yet found uses for the base env however, and by in large it exists for completeness. 
+In our environment, we haven't yet found uses for the base env.  By and large it exists for completeness. 
 
-### The magic of `"${var.env}"` and `"{$var.stack}"`
 
-Nearly all of our TF code relies heavily on both the `${var.env}` and `"${var.stack}"` variables.  We  use `stack` to differentiate different code bases separated by repos, for example, in FitnessKeeper/terraform-runkeeper we set the `stack` to `rk` and in the slack lunchbot Spine, we set the stack to `lunchbot`
+***
+
+
+#### The magic of `"${var.env}"` and `"{$var.stack}"`
+
+Nearly all of our TF code relies heavily on both the `${var.env}` and `"${var.stack}"` variables.  We  use `stack` to differentiate different code bases separated by repos. For example, in FitnessKeeper/terraform-runkeeper we set the `stack` to `rk`, and in the slack lunchbot **Spine** we set the stack to `lunchbot`.
 - `"${var.stack}"` is defined globally in variables.tf 
 - `${var.env}` is defined in the `env-<enviroment>/<enviroment>.tfvars` files 
 
-### Conventions for Variable Names and the use of locals
 
-Use a local when :
-
-In the "normal cases" as described in the docs https://www.terraform.io/docs/configuration/locals.html - calling a function and so on
-
-OR when referencing a datasource and the attribute requires some level of indexing into an array or hash, or some other operation that I can't think of.
-
-In addition as a best practice try to keep the names of variables and resources within about a 20 character limit.
+***
 
 
-### Conventions for data sources
+#### Conventions for Variable names and the use of Locals
+
+Use a local when:
+
+- In the "normal cases" as described in the docs https://www.terraform.io/docs/configuration/locals.html 
+  - calling a function and so on
+- When referencing a datasource and the attribute requires some level of indexing into an array or hash
+
+As a best practice try to keep the names of variables and resources within about a 20 character limit.
+
+
+***
+
+
+#### Conventions for data sources
 
 Place data sources where at all possible at the top of main.tf, or at the top of a resource specific tf file. For example, you might call a data source specific to consul in consul.tf, you should put that data source at the top of that file. If the data source gets used by multiple resources, place it in main.tf
 
